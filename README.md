@@ -245,7 +245,7 @@ npm run build
 
 ---
 
-## Demo Walkthrough (5–10 Min)
+## Demo
 
 1. **Customer Portal (`Ayushi` — `ayushi@example.com` / `Customer@123`)**:
    - View **Dashboard** (`Key Statistics`, `Recent Orders & Tickets`, `Quick Actions`).
