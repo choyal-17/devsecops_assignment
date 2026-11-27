@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: support
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_locally}
+      POSTGRES_DB: supportdesk
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U support -d supportdesk"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    environment:
+      PORT: 8000
+      DATABASE_URL: postgresql://support:${POSTGRES_PASSWORD:-change_me_locally}@db:5432/supportdesk
+      JWT_SECRET: ${JWT_SECRET:-change-this-to-a-long-random-string-123456}
+      CORS_ORIGINS: http://localhost:3000,http://localhost:5173,http://localhost:8000
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+      AUTO_SEED: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:8000"
+      - "8000:8000"
+
+volumes:
+  pgdata:

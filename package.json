@@ -1,0 +1,22 @@
+{
+  "name": "supportmate",
+  "version": "2.0.0",
+  "description": "SupportMate — Full-Stack Customer Support & Gemini AI Chatbot",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c blue,cyan \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm --workspace=backend run dev",
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "build": "npm --workspace=frontend run build",
+    "start": "npm --workspace=backend run start",
+    "seed": "npm --workspace=backend run seed",
+    "test": "npm --workspace=backend test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
